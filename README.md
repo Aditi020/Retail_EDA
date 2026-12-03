@@ -1,6 +1,6 @@
 # Retail Transaction Data Analysis
 
-Exploratory data analysis (EDA) of 100,000 retail orders, done in Python for NextHikes IT Solutions (Assignment 1).
+Exploratory data analysis (EDA) of 100,000 retail orders, done in Python for NextHikes IT Solutions.
 
 The notebook looks at how each column behaves, how the columns relate to each other, and what stands out in the data.
 
@@ -22,7 +22,7 @@ The notebook looks at how each column behaves, how the columns relate to each ot
 
 ## Key findings
 
-- Order value depends on price, quantity and discount, not on the customer segment, gender, age, city or payment method. Group averages are about 64,000 everywhere.
+- Order value comes from price, quantity and discount, not from the customer segment, gender, age, city or payment method. Group averages are about 64,000 everywhere.
 - Final price is right-skewed (skewness 0.93). Only 1,335 orders (1.3%) are outliers, and capping them changes the mean by only 0.3%.
 - About 14.8% of orders are returned, and the rate is almost the same in every group.
 - Express and Standard shipping both take about 5.5 days.
@@ -71,7 +71,7 @@ The notebook looks at how each column behaves, how the columns relate to each ot
 
 ![Orders and revenue over time](outputs/figures/23_time_analysis.png)
 
-All 26 charts are saved in `outputs/figures/`.
+All 36 charts are saved in `outputs/figures/`.
 
 ## Project structure
 
@@ -134,7 +134,7 @@ pandas, NumPy, Matplotlib, seaborn and SciPy.
 
 ## Limitations
 
-- The data looks artificially generated (flat distributions, prices unrelated to the product, no correlation between the input columns), so the results apply to this dataset only.
+- The data looks unreal (flat distributions, prices unrelated to the product, no correlation between the input columns, a laptop priced like a snack, Express no faster than Standard), so the results apply to this dataset only.
 - Each customer has one order, so repeat purchases cannot be studied.
 - There is no cost column, so revenue is not profit. The currency is also not given.
 - The analysis shows relationships, not causes.
