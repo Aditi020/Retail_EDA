@@ -1,6 +1,6 @@
 # Retail Transaction Data Analysis
 
-Exploratory data analysis (EDA) of 100,000 retail orders, done in Python for NextHikes IT Solutions.
+Exploratory data analysis (EDA) of 100,000 retail orders, done in Python for NextHikes IT Solutions (Assignment 1).
 
 The notebook looks at how each column behaves, how the columns relate to each other, and what stands out in the data.
 
@@ -12,22 +12,22 @@ The notebook looks at how each column behaves, how the columns relate to each ot
 
 ## What the notebook covers
 
-- Univariate analysis of numerical and categorical columns
+- Univariate analysis of numerical and categorical columns, with skewness and kurtosis
 - Outlier detection (IQR and Z-score) and capping
 - Bivariate analysis: numerical vs numerical, numerical vs categorical, categorical vs categorical
-- Multivariate analysis and correlation heatmap
-- Skewness and kurtosis
+- Averages with 95% ranges, coefficient of variation and effect sizes (eta-squared, Cramér's V)
 - ANOVA and chi-square tests
-- Additional analysis of discounts and time trends
+- Multivariate analysis: heatmaps, lines for each group (hue), customer segments compared with the overall average, correlation heatmap and VIF
+- Additional analysis of daily sales, cities, products and discounts
 
 ## Key findings
 
-- Order value comes from price, quantity and discount, not from the customer segment, gender, age, city or payment method. Group averages are about 64,000 everywhere.
+- Order value depends on price, quantity and discount, not on the customer segment, gender, age, city or payment method. Group averages are about 64,000 everywhere, and every segment is within 1% of the overall average.
 - Final price is right-skewed (skewness 0.93). Only 1,335 orders (1.3%) are outliers, and capping them changes the mean by only 0.3%.
 - About 14.8% of orders are returned, and the rate is almost the same in every group.
 - Express and Standard shipping both take about 5.5 days.
-- Discounts cost about 15% of sales and did not raise the quantity ordered.
-- There is no clear trend or seasonality over the three years.
+- Discounts cost about 15% of sales, lower the order value in every segment and category, and did not raise the quantity ordered.
+- Daily sales follow the number of orders, with no clear trend or seasonality over the three years.
 
 ## Selected figures
 
@@ -45,9 +45,9 @@ The notebook looks at how each column behaves, how the columns relate to each ot
 
 **Numerical vs numerical**
 
-![Scatter plots](outputs/figures/09_scatter_plots.png)
+![Scatter plots and averages](outputs/figures/09_scatter_plots.png)
 
-**Average order value by group**
+**Average order value by group (with 95% ranges)**
 
 ![Average final price by group](outputs/figures/10_average_by_group.png)
 
@@ -55,9 +55,17 @@ The notebook looks at how each column behaves, how the columns relate to each ot
 
 ![Return rate by group](outputs/figures/13_return_rate_by_group.png)
 
-**Category, discount and average final price**
+**Units sold and average price by category**
 
-![Heatmap of category and discount band](outputs/figures/15_category_discount.png)
+![Units sold and average price by category](outputs/figures/28_price_vs_units.png)
+
+**Averages for each group (plots with hue)**
+
+![Averages for each group with hue](outputs/figures/33_hue_lines.png)
+
+**Customer segments compared with the overall average**
+
+![Segment profile](outputs/figures/34_segment_profile.png)
 
 **Correlation heatmap**
 
@@ -65,13 +73,13 @@ The notebook looks at how each column behaves, how the columns relate to each ot
 
 **Discounts**
 
-![Effect of discounts](outputs/figures/26_discounts_age_gender.png)
+![Effect of discounts](outputs/figures/26_discounts.png)
 
-**Time trends**
+**Daily sales**
 
-![Orders and revenue over time](outputs/figures/23_time_analysis.png)
+![Daily sales and orders](outputs/figures/36_daily_sales.png)
 
-All 36 charts are saved in `outputs/figures/`.
+All the charts are saved in `outputs/figures/`.
 
 ## Project structure
 
@@ -126,7 +134,7 @@ pip install -r requirements.txt
 jupyter notebook Retail_EDA.ipynb
 ```
 
-The notebook reads `data/Original_dataset.csv` and saves the cleaned data to `data/Processed_dataset.csv` and the charts to `outputs/figures/`. Run it from the main project folder so these paths work.
+The notebook reads `data/Original_dataset.csv` and saves the cleaned data to `data/Processed_dataset.csv` and the charts to `outputs/figures/`. Run it from the main project folder so these paths work. The random samples use a fixed seed, so the charts are the same on every run.
 
 ## Libraries used
 
@@ -134,7 +142,7 @@ pandas, NumPy, Matplotlib, seaborn and SciPy.
 
 ## Limitations
 
-- The data looks unreal (flat distributions, prices unrelated to the product, no correlation between the input columns, a laptop priced like a snack, Express no faster than Standard), so the results apply to this dataset only.
+- The data looks artificially generated (flat distributions, prices unrelated to the product, no correlation between the input columns), so the results apply to this dataset only.
 - Each customer has one order, so repeat purchases cannot be studied.
 - There is no cost column, so revenue is not profit. The currency is also not given.
 - The analysis shows relationships, not causes.
